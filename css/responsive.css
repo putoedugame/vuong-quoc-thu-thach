@@ -1,0 +1,74 @@
+/* =========================================================
+   Responsive Support (1920x1080, 1280x720, tablets, touch)
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .modes-grid {
+    gap: 12px;
+    padding: 4px 16px 20px;
+  }
+  .data-grid {
+    grid-template-columns: 1fr 1.12fr;
+  }
+  .bg-flock {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .ufo-cards-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .modes-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    overflow-y: auto;
+    align-content: start;
+    padding: 6px 20px 32px;
+  }
+  .mode-portal {
+    width: min(100%, 380px);
+  }
+  .data-grid {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .map-grid {
+    grid-template-columns: repeat(2, 1fr);
+    overflow-y: auto;
+    align-content: start;
+  }
+  .map-card,
+  .map-card:nth-child(4),
+  .map-card:nth-child(5) {
+    grid-column: span 1;
+  }
+  .q-options-grid {
+    grid-template-columns: 1fr;
+  }
+  .bg-flock {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .vr-field {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .ufo-cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .home-mascot {
+    display: none;
+  }
+  .home-logo {
+    width: min(520px, 88vw);
+  }
+}
+
+@media (max-height: 700px) {
+  .top-bar { padding: 8px 16px; }
+  .screen-heading-block { padding-bottom: 6px; }
+  .game-hud-top { padding: 5px 12px; }
+  .game-hud-bottom { padding: 6px 12px; }
+  .cg-plank { height: 34px; }
+  .ufo-cards-grid { top: 128px; }
+  .ufo-ship-layer { width: 138px; top: 4px; }
+}

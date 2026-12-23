@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vương Quốc Thử Thách – Website Trò Chơi Giáo Dục Tương Tác</title>
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="bg-sparkles-canvas"></canvas>
+    <canvas id="fireworks-canvas"></canvas>
+    <div id="toast-container"></div>
+
+    <!-- ============ 1. TRANG CHỦ ============ -->
+    <section id="screen-home" class="screen active" aria-label="Trang chủ">
+      <header class="top-bar">
+        <div class="top-bar-group">
+          <span class="pill pill-gold">✨ 3 Chế độ • 5 Trò chơi tương tác</span>
+        </div>
+        <div class="top-bar-group">
+          <button class="btn-3d btn-glass btn-sm" data-action="open-guide">📖 Hướng dẫn</button>
+          <button class="btn-3d btn-glass btn-sm" data-action="toggle-sound">🔊 Âm thanh</button>
+          <button class="btn-3d btn-glass btn-sm" data-action="toggle-fs">⛶ Toàn màn hình</button>
+        </div>
+      </header>
+
+      <main class="home-content">
+        <div class="home-logo-row">
+          <img class="home-mascot left" src="assets/images/games/cau-go/characters/01_hiep_si_nhi.png" alt="Linh vật hiệp sĩ">
+          <img class="home-logo" src="assets/images/logo/logo-vqtt.svg" alt="Vương Quốc Thử Thách">
+          <img class="home-mascot right" src="assets/images/games/cau-go/characters/04_cong_chua_phieu_luu.png" alt="Linh vật công chúa">
+        </div>
+
+        <div class="home-tagline">Biến mỗi tiết học tiểu học thành một chuyến phiêu lưu kỳ diệu!</div>
+
+        <button class="btn-3d btn-gold btn-lg home-start-btn" data-action="goto" data-target="modes">
+          🚀 BẮT ĐẦU
+        </button>
+
+        <div id="restore-banner" class="restore-banner hidden">
+          <span id="restore-text">Tìm thấy phiên chơi gần nhất.</span>
+          <button class="btn-3d btn-green btn-sm" data-action="restore-session">Khôi phục ngay</button>
+          <button class="btn-3d btn-glass btn-sm" data-action="dismiss-restore">Bỏ qua</button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ============ 2. CHỌN 3 CHẾ ĐỘ ĐỘC LẬP ============ -->
+    <section id="screen-modes" class="screen" aria-label="Chọn chế độ chơi">
+      <header class="top-bar">
+        <button class="btn-3d btn-glass btn-sm" data-action="goto" data-target="home">← QUAY LẠI</button>
+        <div class="top-bar-group">
+          <button class="btn-3d btn-glass btn-sm" data-action="toggle-sound">🔊 Âm thanh</button>
+          <button class="btn-3d btn-glass btn-sm" data-action="toggle-fs">⛶ Toàn màn hình</button>
+        </div>
+      </header>
+
+      <div class="screen-heading-block">
+        <h1 class="screen-title">CHỌN CHẾ ĐỘ CHƠI</h1>
+        <p class="screen-subtitle">Ba chế độ độc lập — chọn một chế độ trước khi chuẩn bị dữ liệu và bước vào bản đồ 5 trò chơi</p>
+      </div>
+
+      <div class="modes-grid" id="modes-grid"></div>
+    </section>
+
+    <!-- ============ 3. CHUẨN BỊ CUỘC PHIÊU LƯU (DỮ LIỆU) ============ -->
+    <section id="screen-data" class="screen" aria-label="Chuẩn bị dữ liệu">
+      <header class="top-bar">
+        <div class="top-bar-group">
+          <button class="btn-3d btn-glass btn-sm" data-action="goto" data-target="modes">← Đổi chế độ</button>
+          <span id="data-mode-badge" class="pill pill-quiz">TRẮC NGHIỆM</span>
+        </div>
+        <div class="top-bar-group">
+          <button class="btn-3d btn-glass btn-sm" data-action="open-guide">📖 Hướng dẫn</button>
+          <button class="btn-3d btn-glass btn-sm" data-action="toggle-sound">🔊 Âm thanh</button>
+          <button class="btn-3d btn-glass btn-sm" data-action="toggle-fs">⛶ Toàn màn hình</button>
+        </div>
+      </header>
+
+      <div class="screen-heading-block">
+        <h1 class="screen-title">CHUẨN BỊ CUỘC PHIÊU LƯU</h1>
+      </div>
+
+      <div class="data-toolbar">
+        <div class="data-toolbar-left">
+          <button class="btn-3d btn-teal btn-sm" id="btn-import-excel">📊 TẢI FILE EXCEL</button>
+          <button class="btn-3d btn-royal btn-sm" id="btn-import-word">📄 TẢI FILE WORD</button>
+          <button class="btn-3d btn-purple btn-sm" id="btn-open-add-q">➕ THÊM CÂU HỎI</button>
+          <button class="btn-3d btn-glass btn-sm" id="btn-load-sample">✨ Nạp dữ liệu mẫu</button>
+        </div>
+        <div class="data-toolbar-right">
+          <button class="btn-3d btn-glass btn-sm" id="btn-export-json">⬇ Sao lưu JSON</button>
+          <button class="btn-3d btn-glass btn-sm" id="btn-import-json">⬆ Khôi phục JSON</button>
+          <button class="btn-3d btn-green btn-sm" id="btn-save-data">💾 LƯU DỮ LIỆU</button>
+        </div>
+      </div>
+
+      <input type="file" id="file-import-input" class="hidden" />
+      <input type="file" id="file-json-input" accept=".json" class="hidden" />
+
+      <div class="data-grid" id="data-grid">
+        <!-- Cột Học sinh -->
+        <div class="fantasy-panel data-card">
+          <div class="data-card-header">
+            <div class="data-card-title">👥 DANH SÁCH HỌC SINH <span class="pill pill-gold" id="student-count">0</span></div>
+            <div style="display:flex;gap:6px;">
+              <button class="mini-act-btn" id="btn-bulk-students">📋 Dán nhanh</button>
+              <button class="mini-act-btn del" id="btn-clear-students">🗑 Xóa hết</button>
+            </div>
+          </div>
+          <div class="quick-add-row">
+            <input type="text" id="inp-student-name" class="input-box" placeholder="Nhập họ và tên học sinh..." />
+            <input type="text" id="inp-student-group" class="input-box" style="max-width:110px;" placeholder="Tổ/nhóm" />
+            <button class="btn-3d btn-gold btn-sm" id="btn-add-student">+ THÊM HỌC SINH</button>
+          </div>
+          <div class="list-area nice-scroll" id="student-list"></div>
+        </div>
+
+        <!-- Cột Câu hỏi (ẩn khi chọn Gọi tên) -->
+        <div class="fantasy-panel data-card" id="data-questions-card">
+          <div class="data-card-header">
+            <div class="data-card-title"><span id="q-panel-title">📘 CÂU HỎI TRẮC NGHIỆM</span> <span class="pill pill-gold" id="question-count">0</span></div>
+            <button class="mini-act-btn del" id="btn-clear-q">🗑 Xóa hết</button>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,0.06);">
+            <label class="toggle-pill"><input type="checkbox" id="chk-shuffle-q" checked> Xáo trộn câu hỏi</label>
+            <label class="toggle-pill"><input type="checkbox" id="chk-repeat-q"> Cho phép lặp khi hết câu hỏi</label>
+          </div>
+          <div class="list-area nice-scroll" id="question-list"></div>
+        </div>
+      </div>
+
+      <footer class="data-footer">
+        <div class="sample-links-note">
+          <span>📁 File mẫu chuẩn đi kèm:</span>
+          <a href="mau-du-lieu/mau_du_lieu_excel.xlsx" download>mau_du_lieu_excel.xlsx</a>
+          <span>•</span>
+          <a href="mau-du-lieu/mau_du_lieu_word.docx" download>mau_du_lieu_word.docx</a>
+        </div>
+        <button class="btn-3d btn-gold btn-lg" id="btn-continue-map">TIẾP TỤC ĐẾN BẢN ĐỒ ➜</button>
+      </footer>
+    </section>
+
+    <!-- ============ 4. BẢN ĐỒ 5 TRÒ CHƠI ============ -->
+    <section id="screen-map" class="screen" aria-label="Bản đồ 5 trò chơi">
+      <header class="top-bar">
+        <div class="top-bar-group">
+          <button class="btn-3d btn-glass btn-sm" data-action="goto" data-target="data">← Dữ liệu</button>
+          <span id="map-mode-badge" class="pill pill-quiz">TRẮC NGHIỆM</span>
+          <span id="map-student-badge" class="pill pill-gold">👥 0 học sinh</span>
+        </div>
+        <div class="top-bar-group">
+          <button class="btn-3d btn-glass btn-sm" data-action="toggle-sound">🔊 Âm thanh</button>
+          <button class="btn-3d btn-glass btn-sm" data-action="toggle-fs">⛶ Toàn màn hình</button>
+        </div>
+      </header>
+
+      <div class="screen-heading-block">
+        <h1 class="screen-title">BẢN ĐỒ 5 VÙNG THỬ THÁCH</h1>
+        <p class="screen-subtitle">Chọn một trò chơi yêu thích — cả 5 trò đều tương thích hoàn toàn với chế độ bạn đang chọn!</p>
+      </div>
+
+      <div class="map-grid" id="map-grid"></div>
+
+      <footer class="map-footer">
+        <button class="btn-3d btn-glass btn-sm" data-action="goto" data-target="modes">⇄ Đổi chế độ chơi</button>
+        <button class="btn-3d btn-glass btn-sm" data-action="goto" data-target="home">🏠 Về trang chủ</button>
+      </footer>
+    </section>
+
+    <!-- ============ 5. MÀN HÌNH CHƠI GAME ============ -->
+    <section id="screen-game" class="screen" aria-label="Màn hình chơi game">
+      <header class="game-hud-top">
+        <div class="top-bar-group">
+          <button class="btn-3d btn-purple btn-sm" data-action="goto" data-target="map">🗺 Đổi trò chơi</button>
+          <button class="btn-3d btn-glass btn-sm" data-action="goto" data-target="home">🏠 Trang chủ</button>
+        </div>
+        <div class="hud-center">
+          <span class="hud-game-name" id="hud-game-name">CẦU GỖ ĐỊNH MỆNH</span>
+          <span class="pill pill-quiz" id="hud-mode-badge">Trắc nghiệm</span>
+          <div class="hud-progress">
+            <span id="hud-prog-text">0/0 • Còn 0</span>
+            <div class="hud-prog-bar"><div class="hud-prog-fill" id="hud-prog-fill"></div></div>
+          </div>
+        </div>
+        <div class="top-bar-group">
+          <button class="btn-3d btn-glass btn-sm" id="btn-game-result">📊 Kết quả</button>
+          <button class="btn-3d btn-orange btn-sm" id="btn-game-replay">🔄 Chơi lại</button>
+          <button class="btn-3d btn-glass btn-sm" data-action="toggle-sound">🔊 Âm thanh</button>
+          <button class="btn-3d btn-glass btn-sm" data-action="toggle-fs">⛶</button>
+        </div>
+      </header>
+
+      <main id="game-stage"></main>
+
+      <footer class="game-hud-bottom">
+        <button class="btn-3d btn-gold btn-lg" id="btn-pick-random">🎲 CHỌN NGẪU NHIÊN</button>
+        <span class="hud-hint">💡 Nhấn trực tiếp vào mục tiêu hoặc nhấn phím <strong>Space</strong> để chọn ngẫu nhiên</span>
+      </footer>
+    </section>
+
+    <div id="modal-root"></div>
+  </div>
+
+  <!-- Core Scripts (classic script tags -> chạy mượt cả offline file:// lẫn GitHub Pages!) -->
+  <script src="js/state.js"></script>
+  <script src="js/audio-manager.js"></script>
+  <script src="js/data-manager.js"></script>
+  <script src="js/import-export.js"></script>
+  <script src="js/question-engine.js"></script>
+  <script src="js/ui-manager.js"></script>
+  <script src="js/games/cau-go.js"></script>
+  <script src="js/games/ban-ga.js"></script>
+  <script src="js/games/virus.js"></script>
+  <script src="js/games/ho-den.js"></script>
+  <script src="js/games/ufo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
